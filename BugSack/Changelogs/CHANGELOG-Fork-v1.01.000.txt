@@ -1,0 +1,5 @@
+BugSack v1.01.000
+
+- Added a search field to the existing error window.
+- Added a Diagnostic Report viewer for the selected error.
+- Improved file/line presentation, colored the legacy Locals marker correctly,.

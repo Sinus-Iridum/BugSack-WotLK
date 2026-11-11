@@ -1,0 +1,5 @@
+BugSack v1.00.000
+
+- Added separate X-Fork-Version, X-Original-Version, X-Original-Author,.
+- Added X-BugGrabber-Display: BugSack so BugGrabber can discover its display.
+- Corrected the LibStub.lua path capitalization in BugSack.toc.

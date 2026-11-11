@@ -1,0 +1,5 @@
+BugSack v1.01.001
+
+- Moved the Report and Search title-bar buttons up by three pixels to align.
+- Rebuilt the Blizzard Interface Options page as a single-column layout sized.
+- Added/retained a vertical scroll frame with mouse-wheel scrolling so the.

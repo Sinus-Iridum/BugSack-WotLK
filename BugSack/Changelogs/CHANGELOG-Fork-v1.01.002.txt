@@ -1,0 +1,5 @@
+BugSack v1.01.002
+
+- Added English locale entries for the two options section headings.
+- Updated both addon TOC fork metadata to 1.01.002 only.
+- This did not resolve the warnings in the user's installed environment;.

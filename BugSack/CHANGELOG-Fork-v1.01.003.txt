@@ -1,0 +1,81 @@
+BugSack + BugGrabber fork changelog
+====================================
+
+v1.01.003 - Remove redundant options headings
+
+BugSack
+- Removed the unnecessary "Existing settings" and "Additional features"
+  headings from the Blizzard Interface Options panel.
+- Removed both AceLocale lookups and their unused English locale entries,
+  eliminating the source of the two reported Missing entry warnings.
+- Kept every option, its ordering, the scrollbar and all settings behavior.
+
+v1.01.002 - Localization hotfix attempt
+
+BugSack
+- Added English locale entries for the two options section headings.
+- This did not resolve the warnings in the user's installed environment;
+  v1.01.003 removes the optional headings and lookups instead.
+
+Packaging
+- Updated both addon TOC fork metadata to 1.01.002 only.
+- Retained original ## Version 3.3 and 2.2, original authorship and licenses.
+- ZIP root contains only !BugGrabber and BugSack.
+- All documentation remains inside BugSack.
+
+v1.01.001 - UI alignment, frame-name and options-layout hotfix
+
+BugSack
+- Moved the Report and Search title-bar buttons up by three pixels to align
+  them with the title strip.
+- Gave the diagnostic report's Select all and Close template buttons unique
+  global frame names, preventing UIPanelButtonTemplate2 OnShow errors.
+- Gave each ignored-error Remove button a unique global frame name, fixing the
+  same template initialization error in the ignore manager.
+- Rebuilt the Blizzard Interface Options page as a single-column layout sized
+  to the actual panel width.
+- Added/retained a vertical scroll frame with mouse-wheel scrolling so the
+  complete options page remains accessible on smaller panels.
+- Kept original settings first and placed fork-added controls beneath them.
+- Kept the traditional Interface > AddOns > BugSack configuration category;
+  no in-window Settings tab was introduced.
+
+Packaging
+- Updated both addon TOCs' X-Fork-Version and fork build metadata to 1.01.001.
+- Preserved original BugSack 3.3 and BugGrabber 2.2 Version fields, authorship,
+  interface metadata, SavedVariables, libraries and licenses.
+- Kept README and changelog inside the BugSack directory; ZIP root contains
+  only the two addon folders.
+
+Testing note
+- All Lua source files passed a Lua 5.3 loadfile syntax check.
+- Template-backed button creation sites were checked for non-nil unique names.
+- TOC paths, archive CRCs and release folder layout were checked.
+- Live-client behavior still requires confirmation in WoW 3.3.5a.
+
+v1.01.000 - Search, diagnostics, stack display and capture-performance update
+
+BugSack
+- Added a search field to the existing error window. Search is scoped to the currently selected section and checks the complete captured message, stack trace and locals. Search results support the existing Previous/Next controls and right-click navigation list.
+- Added a Diagnostic Report viewer for the selected error. It includes client build/interface, locale, both addon versions, session, timestamps, occurrence count, error type, sender, stack trace and captured locals.
+- The report viewer selects the report text for manual Ctrl+C copying. WoW 3.3.5a addons cannot write directly to the operating-system clipboard.
+- Improved file/line presentation, colored the legacy Locals marker correctly,
+  and corrected unsafe ColorError replacement patterns.
+- Repeated errors now retain a last-occurrence timestamp and move toward the end of the visible history without changing the legacy message field.
+- Kept the traditional Blizzard Interface Options panel. No in-window Settings tab was added.
+
+BugGrabber
+- Kept the legacy combined message format (including stack and locals) so older display addons and SavedVariables remain compatible; search and diagnostic export split the sections when needed.
+- Replaced the per-error linear duplicate scan with a session/message lookup index that is rebuilt when the database is loaded, reset, trimmed or switched between saved and memory-only storage.
+- Duplicate matching ignores the variable Locals section, increments the existing occurrence counter and refreshes the latest complete message and last-seen metadata.
+- Preserved the existing error-handler architecture, throttling defaults and protected-action filtering behavior.
+
+Packaging and compatibility
+- Updated only X-Fork-Version and fork build metadata to 1.01.000.
+- Preserved standard ## Version values: BugSack 3.3 and BugGrabber 2.2.
+- Preserved original authorship, credits, licenses, SavedVariables names, addon folder names and embedded libraries.
+- Moved fork README/changelog documentation into BugSack/. The ZIP root contains only !BugGrabber/ and BugSack/.
+
+Testing note
+- Static Lua syntax, TOC path, archive integrity and targeted data-behavior checks were run during packaging.
+- A live World of Warcraft 3.3.5a client test has not been performed.
